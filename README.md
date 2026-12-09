@@ -12,3 +12,5 @@ In Claude Code:
 ```
 
 More at [mobilebox.dev](https://mobilebox.dev).
+
+[![#1 Agent of the Day on Nagent, 9 Dec 2026](https://agentready.nagent.ai/launches/mobilebox/badge.svg?award=6b199f368dc60c9092923b85)](https://agentready.nagent.ai/launches/awards/day/2026-12-09)
