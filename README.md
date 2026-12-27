@@ -21,6 +21,18 @@ Your agent can write a mobile app but often has no phone to open it on: no KVM, 
 - **An optional API key for files on your computer.** A build without a download link can be uploaded with a key you create in your dashboard and keep on your own machine.
 - **One skill**, `cloud-phone-fallback`, with a reference file. No hooks, no scripts, nothing to install.
 
+## What the tools can do in your name
+
+Claude asks before it uses a tool, unless you allowed it. The Mobilebox tools can:
+
+- **Spend your credit.** Creating, starting or cloning a phone and building an iOS app cost money by the minute.
+- **Send.** Taps and typing happen inside the app on the phone. If that app sends messages, posts or orders, a tap can do that too.
+- **Publish.** Live links, embedded phones and test reports can be opened by anyone who has the link.
+- **Delete.** Phones can be deleted with everything on them, apps can be removed, and files on a phone can be replaced.
+- **Ask you to sign in.** At a login screen Claude can ask Mobilebox to notify you. You open the phone and type the login there yourself. It reaches the app through Mobilebox, and Claude does not see it. Logins you save in your dashboard are stored encrypted, and you approve their use. Use test accounts.
+
+The tools reach only phones in your own workspace. They do not touch your browser, its tabs or its logins.
+
 ## Your data
 
 Claude sends Mobilebox the apps, files, links and taps you ask it to use on the phone. Screens and logs come back to Claude. Links that show your screen to others are only made when you ask for them. Details: [privacy policy](https://mobilebox.dev/privacy) and [terms](https://mobilebox.dev/terms).
