@@ -1,6 +1,6 @@
 ---
 name: cloud-phone-fallback
-description: "Use when you need to install, run, screenshot or test a mobile app or a mobile web page and this machine has no working phone: no connected Android device, no KVM so the Android emulator will not boot, an iOS build on Linux or Windows, or a cloud sandbox or CI runner. Checks for a local device first, then uses a cloud Android phone or iPhone/iPad simulator over MCP."
+description: "Use whenever a task needs a phone: to install, open, run, screenshot or test a mobile app (APK, iOS simulator build, Expo, Flutter, React Native) or a mobile web page, and always before you start a cloud phone with create_phone. Checks this machine for a connected device, emulator or simulator first. If there is none, for example no KVM, an iOS build on Linux or Windows, a cloud sandbox or a CI runner, it uses a cloud Android phone or iPhone/iPad simulator over MCP."
 ---
 
 # No phone here? Borrow one.
