@@ -1,6 +1,6 @@
 {
   "name": "mobilebox",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Test mobile apps from Claude: checks for a local emulator or simulator first, then uses a cloud Android phone or iPhone/iPad simulator over MCP.",
   "author": {
     "name": "Mobilebox",
@@ -11,7 +11,6 @@
   "repository": "https://github.com/mobilebox-dev/claude-plugin",
   "privacyPolicyUrl": "https://mobilebox.dev/privacy",
   "license": "MIT",
-  "mcpServers": "./.mcp.json",
   "icon": ".claude-plugin/icon.png",
   "keywords": [
     "android",

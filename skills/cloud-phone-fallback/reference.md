@@ -11,31 +11,35 @@ Prices: cloud Android $0.01 a minute, iPhone and iPad simulator $0.03 a minute, 
 
 ## Targets
 
-| Target | Meaning |
+| Target | When |
 |---|---|
-| `{"text":"Sign in"}` | Best default. Several matches return `ambiguous_target`: pick by ref or add `nth` |
-| `{"ref":3}` | From the last screen you saw. `stale_ref` means the screen moved on |
-| `{"id":"com.app:id/login"}`, `{"desc":"Navigate up"}` | Resource id, content description |
-| `{"x":540,"y":1200}` | Raw pixels, for what the list cannot show. Take a `screenshot` first |
+| text | Best default, such as "Sign in". Several matches return `ambiguous_target`: pick by ref or add nth |
+| ref | The number from the last screen you saw. `stale_ref` means the screen moved on |
+| id or desc | The resource id or the content description |
+| x and y | Raw pixels, for what the list cannot show. Take a `screenshot` first |
 
 ## Actions for `act`
 
-`open_url {url}`, `open_app {package}`, `close_app {package}`, `tap`, `long_press`, `swipe {from,to}`, `pinch`, `scroll {direction}`, `scroll_to {text}`, `type {text, clear?, submit?, target?}`, `key {back|home|enter|delete|tab}`, `back`, `home`, `wait {ms}`, `wait_for {text, gone?, timeout_ms}`, `receive_sms {from, text}` (a test SMS arrives, such as the code your app waits for).
+- **Open and close:** open_url, open_app, close_app
+- **Touch:** tap, long_press, swipe, pinch, scroll, scroll_to
+- **Text and keys:** type (with clear and submit), key, back, home
+- **Wait:** wait, wait_for (a text to appear or to go)
+- **Test SMS:** receive_sms, such as the code your app waits for
 
-Batch the steps you are sure of. A batch stops at the first failed action and the rest do not run. `type` needs a focused field: tap it first or pass `target`.
+Batch the steps you are sure of. A batch stops at the first failed action and the rest do not run. Typing needs a focused field: tap it first or pass a target.
 
 ## Apps
 
-- `install_app {url}` takes an `.apk`, `.apks` or `.xapk` link, `install_app {package}` a public Android app by package name. For a file on this machine, use the upload command in SKILL.md.
-- An update keeps the app's data. `signature_mismatch` means another signing key: `replace: true` reinstalls and deletes the app's data.
-- The app needs push or Google sign-in: `set_device` with `google: "microg"`. Play Integrity and Play billing do not work.
-- The app closes or hangs: `app_logs {package}` returns its own log lines and crash reports.
-- Bad network: `set_device` with `network_conditions` (`"offline"`, `"3g"`, `"lossy"`).
+- `install_app` takes a direct link to an APK or split bundle, the zipped app folder of an iOS simulator build, or the package name of a public Android app. For a file that is only on this machine, see step 4 in the skill.
+- An update keeps the app's data. `signature_mismatch` means another signing key: the replace option reinstalls and deletes the app's data.
+- The app needs push or Google sign-in: `set_device` with google set to microg. Play Integrity and Play billing do not work.
+- The app closes or hangs: `app_logs` returns its own log lines and crash reports.
+- Bad network: `set_device` with network_conditions set to offline, 3g or lossy.
 
 ## Logins
 
-At a password field or 2FA code call `request_login {phone_id}` and wait. Your user finishes the login themselves on the live phone. Never ask for a password in the chat.
+At a password field or 2FA code call `request_login` and wait. Your user finishes the login themselves on the live phone. Never ask for a password in the chat.
 
 ## When something fails
 
-Every error has `next`, what to do instead, and `retryable`. Read `next` first. Send a fresh `idempotency_key` (a UUID) with `create_phone`; if the answer is lost, repeat the call with the same key and you get the same phone.
+Every error says what to do next and whether a retry helps. Read that first. Send a fresh idempotency_key (a UUID) with `create_phone`; if the answer is lost, repeat the call with the same key and you get the same phone.
