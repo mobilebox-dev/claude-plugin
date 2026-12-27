@@ -22,5 +22,8 @@
     "testing",
     "mcp",
     "phone"
-  ]
+  ],
+  "supportUrl": "https://github.com/mobilebox-dev/mobilebox/issues",
+  "documentationUrl": "https://mobilebox.dev/docs?via=plugin-claude",
+  "termsOfServiceUrl": "https://mobilebox.dev/terms"
 }
